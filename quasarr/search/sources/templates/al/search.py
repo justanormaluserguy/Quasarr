@@ -378,10 +378,9 @@ class Source(AbstractSearchSource):
                         target_url=url,
                         timeout=SEARCH_REQUEST_TIMEOUT_SECONDS,
                     ).text
-
-                entry["html"] = data_html
-                recently_searched[url] = entry
-                shared_state.update(context, recently_searched)
+                    entry["html"] = data_html
+                    recently_searched[url] = entry
+                    shared_state.update(context, recently_searched)
 
                 content = BeautifulSoup(data_html, "html.parser")
 
